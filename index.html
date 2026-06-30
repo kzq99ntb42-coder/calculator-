@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Calculator</h1>
+        <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <div class="container">
+
+        <!-- CALCULATOR -->
+        <div class="calculator">
+
+            <input type="text" id="display" readonly>
+
+            <div class="buttons">
+
+                <button class="special" onclick="clearAll()">AC</button>
+                <button class="special" onclick="deleteOne()">DEL</button>
+                <button class="operator" onclick="append('%')">%</button>
+                <button class="operator" onclick="append('/')">÷</button>
+
+                <button class="num7" onclick="append('7')">7</button>
+                <button class="num8" onclick="append('8')">8</button>
+                <button class="num9" onclick="append('9')">9</button>
+                <button class="operator" onclick="append('*')">×</button>
+
+                <button class="num4" onclick="append('4')">4</button>
+                <button class="num5" onclick="append('5')">5</button>
+                <button class="num6" onclick="append('6')">6</button>
+                <button class="operator" onclick="append('-')">−</button>
+
+                <button class="num1" onclick="append('1')">1</button>
+                <button class="num2" onclick="append('2')">2</button>
+                <button class="num3" onclick="append('3')">3</button>
+                <button class="operator" onclick="append('+')">+</button>
+
+                <button class="zero num0" onclick="append('0')">0</button>
+                <button class="num0" onclick="append('.')">.</button>
+                <button class="equal" onclick="calculate()">=</button>
+
+                <button class="operator" onclick="square()">x²</button>
+                <button class="operator" onclick="sqrt()">√</button>
+
+            </div>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="history">
+            <div class="history-top">
+                <h3>History</h3>
+                <button class="clear-history" onclick="clearHistory()">Clear</button>
+            </div>
+            <ul id="historyList"></ul>
+        </div>
+
+        <!-- CURRENCY CONVERTER (NEW ADDED SECTION) -->
+        <div class="currency">
+            <div class="currency-top">
+                <h3>Currency Converter</h3>
+            </div>
+
+            <input type="number" id="amount" placeholder="Enter amount">
+
+            <select id="fromCurrency"></select>
+            <select id="toCurrency"></select>
+
+            <button class="convert-btn" onclick="convertCurrency()">Convert</button>
+
+            <p id="currencyResult"></p>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
